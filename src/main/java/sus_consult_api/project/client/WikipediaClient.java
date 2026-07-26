@@ -4,6 +4,8 @@ import sus_consult_api.project.dto.WikipediaResponseDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import sus_consult_api.project.exception.DiseaseNotFoundException;
+import org.springframework.web.client.HttpClientErrorException;
 
 @Component
 public class WikipediaClient {
@@ -19,15 +21,17 @@ public class WikipediaClient {
     }
 
     public WikipediaResponseDTO searchDisease(String disease) {
-
-        return restClient.get()
-                .uri("/{disease}", disease)
-                .header(
-                        "User-Agent",
-                        "SUS Educa API"
-                )
-                .retrieve()
-                .body(WikipediaResponseDTO.class);
-
+        try {
+            return restClient.get()
+                    .uri("/{disease}", disease)
+                    .header(
+                            "User-Agent",
+                            "SUS Educa API"
+                    )
+                    .retrieve()
+                    .body(WikipediaResponseDTO.class);
+        } catch (HttpClientErrorException.NotFound ex) {
+            throw new DiseaseNotFoundException(disease);
+        }
     }
 }
