@@ -35,17 +35,16 @@ O projeto segue uma arquitetura em camadas, separando claramente as responsabili
 ```text
 src
 └── main
-    ├── java
-    │   └── sus_consult_api.project
-    │
-    ├── controller
-    ├── service
-    ├── client
-    ├── dto
-    ├── config
-    ├── exception
-    │
-    └── ProjectApplication.java
+    └── java
+        └── sus_consult_api.project
+            ├── controller
+            ├── service
+            ├── client
+            ├── dto
+            ├── config
+            ├── exception
+            │
+            └── ProjectApplication.java
 ```
 
 ### Camadas
